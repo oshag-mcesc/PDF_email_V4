@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <link rel="stylesheet" href="https://ssl.gstatic.com/docs/script/css/add-ons1.css">
+      <style>
+      .form-group,.inline {
+        margin-bottom:15px;
+        }
+     </style>
+  </head>
+  <body>
+    <div class="form-group">
+      <label for="folderID">The PDF folder ID</label>
+      <input type="text" id="folderID" value="<?= folderID;?>"style="width: 350px;">
+    </div>
+    
+    <div style="text-align: center">
+      <button class="action" id="save" onclick="saveIt()">Save</button>
+      <button id="close" onclick="google.script.host.close()">Close</button>
+    </div>
+    
+    <script>
+    function saveIt(){
+      var x = document.getElementById("folderID").value;
+      var theInfo ={};
+      theInfo.folderID = document.getElementById("folderID").value;
+      google.script.run.withSuccessHandler(alertMe).saveSettings(theInfo);
+      }
+    
+    function alertMe(){
+      window.alert("Settings saved!");
+      }
+    
+    </script>
+  </body>
+  
+</html>
