@@ -1,19 +1,19 @@
 //will create PDFs from a folder of Docs
 function toPDFv3(){
   //try to get destination folder
-  let props = getProps();
-  let destFolderId = props.folderID;
-  let colIDnum = 8;
+  //let props = getProps();
+  //let destFolderId = props.folderID;
+  let props = propsNS.getProps();
+  let destFolderId = propsNS.getDestinationFolder();
+  let colIDnum = 8; //HARD CODED!!!
   let startRow = parseInt(props.startRow);
   
   if(destFolderId == 'folderID'){
     errorhandler_("Please set the PDF folder Id.","PDF Folder ID ");
     return;
     }
-  if(colIDnum === 0){
-    errorhandler_("Please set the column number where the Doc IDs are.","Doc ID Column ");
-    return;
-    }
+  //set a message that we started
+  SpreadsheetApp.getActiveSpreadsheet().toast("Working on it!", "Started!", 2)
   //get the data
   let ss = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
   let theData = ss.getRange(2,colIDnum, ss.getLastRow()-1, 1).getValues();

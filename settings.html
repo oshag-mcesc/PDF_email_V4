@@ -2,37 +2,158 @@
 <html>
   <head>
     <base target="_top">
-    <link rel="stylesheet" href="https://ssl.gstatic.com/docs/script/css/add-ons1.css">
-      <style>
-      .form-group,.inline {
-        margin-bottom:15px;
-        }
-     </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    
   </head>
   <body>
-    <div class="form-group">
-      <label for="folderID">The PDF folder ID</label>
+    <div class="w3-container w3-blue">
+      <h2>The Settings</h2>
+    </div>
+    <div class="w3-container w3-pale-yellow w3-padding-16" >
+      <p>Enter the folder ID or select a folder:</p>
+      <button class="w3-btn w3-small w3-red" onclick="setUp('file')">Select</button>
       <input type="text" id="folderID" value="<?= folderID;?>"style="width: 350px;">
     </div>
-    
-    <div style="text-align: center">
-      <button class="action" id="save" onclick="saveIt()">Save</button>
-      <button id="close" onclick="google.script.host.close()">Close</button>
+
+    <div class="w3-container w3-pale-yellow w3-padding-16" style="text-align: center">
+      <button class="w3-btn w3-small w3-blue" id="save" onclick="saveIt()">Save</button>
+      <button class="w3-btn w3-small w3-light-grey" id="close" onclick="google.script.host.close()">Close</button>
     </div>
-    
+    <p id='result'></p>
+
     <script>
-    function saveIt(){
-      var x = document.getElementById("folderID").value;
-      var theInfo ={};
-      theInfo.folderID = document.getElementById("folderID").value;
-      google.script.run.withSuccessHandler(alertMe).saveSettings(theInfo);
+      var DIALOG_DIMENSIONS = {width: 700, height: 400};
+      var pickerApiLoaded = false;
+      var elementId;
+      /**
+       * Loads the Google Picker API.
+       */
+      function onApiLoad() {
+        gapi.load('picker', {'callback': function() {
+          pickerApiLoaded = true;
+        }});
       }
-    
-    function alertMe(){
-      window.alert("Settings saved!");
+      /**
+       * Set the element ID and start the ball rolling..
+       */
+      function setUp(input) {
+      if(input=='file'){
+            elementId = 'folderID';
+        }
+      if(input=='file2'){
+            elementId = 'file2';
+        }
+      getOAuthToken();
       }
-    
-    </script>
+      /**
+       * Gets the user's OAuth 2.0 access token from the server-side script so that
+       * it can be passed to Picker. This technique keeps Picker from needing to
+       * show its own authorization dialog, but is only possible if the OAuth scope
+       * that Picker needs is available in Apps Script. Otherwise, your Picker code
+       * will need to declare its own OAuth scopes.
+       */
+      function getOAuthToken() {
+        google.script.run.withSuccessHandler(createPicker)
+            .withFailureHandler(showError).getOAuthToken();
+      }
+      
+      /**
+         * Displays an error message within the #result element.
+         *
+         * @param {string} message The error message to display.
+      **/
+      function showError(message) {
+        document.getElementById('result').innerHTML = 'Error: ' + message;
+      }
+
+      
+      /**
+       * Creates a Picker that can access the user's spreadsheets. This function
+       * uses advanced options to hide the Picker's left navigation panel and
+       * default title bar.
+       *
+       * @param {string} token An OAuth 2.0 access token that lets Picker access the
+       *     file type specified in the addView call.
+       */
+      function createPicker(token) {
+        if (pickerApiLoaded && token) {
+          //Just a view of folders
+          var myView = new google.picker.DocsView(google.picker.ViewId.FOLDERS);
+          //Set the view to LIST mode and Enable folder select
+          myView.setMode(google.picker.DocsViewMode.LIST)
+            .setSelectFolderEnabled(true);
+
+          var picker = new google.picker.PickerBuilder()
+            .addView(myView)
+            .setOAuthToken(token)
+            .setCallback(pickerCallback)
+            .setOrigin(google.script.host.origin)
+            .setSize(DIALOG_DIMENSIONS.width - 5, DIALOG_DIMENSIONS.height - 5)
+            .hideTitleBar()
+            .enableFeature(google.picker.Feature.NAV_HIDDEN)
+            .build();
+          picker.setVisible(true);
+        } else {
+          showError('UNABLE TO LOAD the file picker.');
+        }
+      }
+
+      /**
+       * A callback function that extracts the chosen document's metadata from the
+       * response object. For details on the response object, see
+       * https://developers.google.com/picker/docs/result
+       *
+       * @param {object} data The response object.
+       */
+      function pickerCallback(data) {
+        var action = data[google.picker.Response.ACTION];
+        if (action == google.picker.Action.PICKED) {
+          var doc = data[google.picker.Response.DOCUMENTS][0];
+          var id = doc[google.picker.Document.ID];
+          var url = doc[google.picker.Document.URL];
+          var title = doc[google.picker.Document.NAME];
+          document.getElementById('result').innerHTML =
+            '<b>You chose:</b><br>Name: <a href="' + url + '">' + title + '</a><br>ID: ' + id;
+          document.getElementById(elementId).value = id;
+        } else if (action == google.picker.Action.CANCEL) {
+          document.getElementById('result').innerHTML = 'Picker canceled.';
+        }
+      }
+      
+      function setProps(){
+        var props = document.getElementsByTagName('input');
+        var info = {};
+        info.name1 = props[0].value;
+        info.name1id = props[1].value;
+        info.name2 = props[2].value;
+        info.name2id = props[3].value;
+        console.log(info);
+        google.script.run
+          .withSuccessHandler(showSuccess)
+          .withFailureHandler(showError)
+          .setTheProps(info);
+        }
+      
+      function showSuccess(){
+        document.getElementById('result').innerHTML = 'Settings saved.';
+        }
+
+      function saveIt(){
+        var theInfo ={};
+        theInfo.folderID = document.getElementById("folderID").value;
+        google.script.run
+          .withSuccessHandler(alertMe)
+          .withFailureHandler(showError)
+          .saveSettings(theInfo);
+        }
+      
+      function alertMe(){
+        window.alert("Settings saved!");
+        }
+      
+    </script> 
+    <script src="https://apis.google.com/js/api.js?onload=onApiLoad"></script>
   </body>
   
 </html>
