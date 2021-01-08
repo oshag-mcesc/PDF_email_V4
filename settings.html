@@ -83,12 +83,13 @@
           //Set the view to LIST mode and Enable folder select
           myView.setMode(google.picker.DocsViewMode.LIST)
             .setSelectFolderEnabled(true);
-
+          //note: setOrigin seems to need to be set to docs.google.com UNLESS it is a web app.....
           var picker = new google.picker.PickerBuilder()
             .addView(myView)
             .setOAuthToken(token)
             .setCallback(pickerCallback)
-            .setOrigin(google.script.host.origin)
+            .setOrigin('https://docs.google.com')
+            //.setOrigin(google.script.host.origin)
             .setSize(DIALOG_DIMENSIONS.width - 5, DIALOG_DIMENSIONS.height - 5)
             .hideTitleBar()
             .enableFeature(google.picker.Feature.NAV_HIDDEN)
