@@ -55,4 +55,3 @@ const checkProps = () =>{
 const delProps = ()=>{
   PropertiesService.getScriptProperties().deleteAllProperties();
 }
-folderID: string;
