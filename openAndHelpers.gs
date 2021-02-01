@@ -38,3 +38,23 @@ function getOAuthToken() {
   DriveApp.getRootFolder();
   return ScriptApp.getOAuthToken();
 }
+
+//Prompt before user continues to make sure folder was set
+function preCheck(){
+  let ui = SpreadsheetApp.getUi(); // Same variations.
+
+  let result = ui.alert(
+     'Please confirm',
+     'You are about to create PDFs...\nDid you set the right folder in settings?',
+      ui.ButtonSet.YES_NO);
+
+  // Process the user's response.
+  if (result == ui.Button.YES) {
+    // User clicked "Yes".
+    return true;
+  } else {
+    // User clicked "No" or X in the title bar.
+    ui.alert('Set the Folder ID','Please go to \"Set folder ID\" and set it.',ui.ButtonSet.OK);
+    return false;
+  }
+}

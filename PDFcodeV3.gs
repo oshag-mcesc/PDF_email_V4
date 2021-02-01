@@ -1,8 +1,8 @@
 //will create PDFs from a folder of Docs
 function toPDFv3(){
+  //Check to make sure folder has been set, get out if it has not!
+  if(!preCheck()){return};
   //try to get destination folder
-  //let props = getProps();
-  //let destFolderId = props.folderID;
   let props = propsNS.getProps();
   let destFolderId = propsNS.getDestinationFolder();
   let colIDnum = 8; //HARD CODED!!!
@@ -94,6 +94,11 @@ function getListOfDocURLs(FolderID, sheet, startCol){
   } 
 }
 
+/**
+ * Generates a list of parent emails based off student id
+ * 
+ * @param {string} sheet reference to sheet where the info is to entered
+ */
 function getParentEmail(theSheet){
   let ss = theSheet;
   let parentTab = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('parentEmails');
@@ -108,7 +113,13 @@ function getParentEmail(theSheet){
 
   theIDs.forEach(id =>{
     let ind = parentData.findIndex(k => k[0]==id);
-    rslt.push([parentData[ind][4]]);
+    if(ind >=0){
+      rslt.push([parentData[ind][4]]);
+    }
+    else{
+      rslt.push(["Student ID missing"]);
+    }
+    
   });
   //console.log(rslt);
   let lastCol = ss.getLastColumn()+1;
