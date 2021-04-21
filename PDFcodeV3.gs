@@ -36,7 +36,7 @@ function toPDFv3(){
     let file = DriveApp.getFileById(thePDF.getId());
     //move it
     DriveApp.getFolderById(destFolderId).addFile(file);
-    //delete it
+    //delete it from root
     DriveApp.getRootFolder().removeFile(file);
     //check if time is up, get out if it is
     if(isTimeUp_(start)){
@@ -102,6 +102,7 @@ function getListOfDocURLs(FolderID, sheet, startCol){
 function getParentEmail(theSheet){
   let ss = theSheet;
   let parentTab = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('parentEmails');
+  //parent data has studIDs starting in column C and ends with emails in column G
   //get data studID is in 0 and email is in 4 (1st and 5th columns)
   let parentData = parentTab.getRange(2,3,parentTab.getLastRow()-1,5).getValues();
   

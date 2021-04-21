@@ -4,7 +4,7 @@ function onOpen() {
   ui.createMenu('PDF helpers')
       .addItem('Instructions', 'showInstructions')
       .addItem('Set Folder ID', 'showSettings')
-      .addItem('Create PDFs', 'toPDFv3')
+      .addItem('Create PDFs', 'toPDFv4')
     .addToUi();
 }
 
