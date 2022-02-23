@@ -1,8 +1,8 @@
 //will create PDFs from a folder of Docs
 function toPDFv3(){
+  //Check to make sure folder has been set, get out if it has not!
+  if(!preCheck()){return};
   //try to get destination folder
-  //let props = getProps();
-  //let destFolderId = props.folderID;
   let props = propsNS.getProps();
   let destFolderId = propsNS.getDestinationFolder();
   let colIDnum = 8; //HARD CODED!!!
@@ -36,7 +36,7 @@ function toPDFv3(){
     let file = DriveApp.getFileById(thePDF.getId());
     //move it
     DriveApp.getFolderById(destFolderId).addFile(file);
-    //delete it
+    //delete it from root
     DriveApp.getRootFolder().removeFile(file);
     //check if time is up, get out if it is
     if(isTimeUp_(start)){
@@ -94,9 +94,15 @@ function getListOfDocURLs(FolderID, sheet, startCol){
   } 
 }
 
+/**
+ * Generates a list of parent emails based off student id
+ * 
+ * @param {string} sheet reference to sheet where the info is to entered
+ */
 function getParentEmail(theSheet){
   let ss = theSheet;
   let parentTab = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('parentEmails');
+  //parent data has studIDs starting in column C and ends with emails in column G
   //get data studID is in 0 and email is in 4 (1st and 5th columns)
   let parentData = parentTab.getRange(2,3,parentTab.getLastRow()-1,5).getValues();
   
@@ -108,7 +114,13 @@ function getParentEmail(theSheet){
 
   theIDs.forEach(id =>{
     let ind = parentData.findIndex(k => k[0]==id);
-    rslt.push([parentData[ind][4]]);
+    if(ind >=0){
+      rslt.push([parentData[ind][4]]);
+    }
+    else{
+      rslt.push(["Student ID missing"]);
+    }
+    
   });
   //console.log(rslt);
   let lastCol = ss.getLastColumn()+1;

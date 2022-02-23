@@ -4,14 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-  <style>
-    footer{
-      position:fixed;
-      bottom:0;
-      left:0;
-      width:100%
-    }
- </style>
 </head>
 <body class="w3-pale-yellow w3-medium">
     <header class="w3-container w3-blue">
@@ -20,11 +12,15 @@
     <div class="w3-container">
       <p>In order to use <b>PDF Emailer</b> follow these steps:</p>
       <ol>
-        <li>Enter the Parent info on the <b>parentEmail</b> tab. Don't change the oder of the columns.  Add blank columns if needed.</li>
+        <li>Enter the Parent info on the <b>parentEmail</b> tab. Don't change the order of the columns.  Add blank columns if needed.</li>
         <li>Filter the info for "blank" emails. Replace the blanks with the word "Missing".</li>
         <li>Set the folder id for where the PDFs will be saved.<br> <button class="w3-btn w3-small w3-red" id="settings" onclick="google.script.run.showSettings()">Settings</button>
-        <li>Create a new tab and copy student info from the "TeacherCourseGifted" tab (copy the whole "pink" section)</li>
-        <li>When ready run "Create PDFs" from the "PDF Helpers" menu (or click the button below). Remeber, to create the PDFs you need to be on the tab that has the student info.<br> <button class="w3-btn w3-small w3-blue" id="createPDFs" onclick="google.script.run.toPDFv3()">Create PDFs</button></li>
+        <li>Create a new tab and do one of the following:
+          <ol type="a">
+           <li>copy student info from the "TeacherCourseGifted" tab (copy the whole "pink" section)</li>
+           <li>copy student info from the"FileIDs" tab and paste into columns A and B</li>
+          </ol>
+        <li>When ready run "Create PDFs" from the "PDF Helpers" menu (or click the button below). Remeber, to create the PDFs you need to be on the tab that has the student info.<br> <button class="w3-btn w3-small w3-blue" id="createPDFs" onclick="google.script.run.toPDFv4()">Create PDFs</button></li>
         
       </ol>
     </div>
