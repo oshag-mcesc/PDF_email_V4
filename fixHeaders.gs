@@ -13,7 +13,8 @@ const fixHeaders = ()=>{
     rslt.push([matches[0], matches[1],matches[2]])
   })
   rslt.unshift(["StudLastFirst", "StudLast","StudFirst"])
-  tb.getRange(1,tb.getLastColumn(),rslt.length,rslt[0].length).setValues(rslt)
+  tb.getRange(1,tb.getLastColumn()+1,rslt.length,rslt[0].length).setValues(rslt)
   tb.getRange("B1").setValue("StudLastFirst_OLD")
+  tb.getRange(1,tb.getLastColumn()+1,1,1).setValue("New")
   //console.log(rslt)
 }

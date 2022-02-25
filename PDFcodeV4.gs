@@ -156,7 +156,10 @@ function getParentEmail(theSheet,studIDcol){
 }
 
 
-
+// const doEmials =()=>{
+//   let tab = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("SHSMidYear21-22")
+//   getParentEmail(tab)
+// }
 
 
 
