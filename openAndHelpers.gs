@@ -5,6 +5,7 @@ function onOpen() {
       .addItem('Instructions', 'showInstructions')
       .addItem('Set Folder ID', 'showSettings')
       .addItem('Create PDFs', 'toPDFv4')
+      .addItem('Fix Headers', 'fixHeaders')
     .addToUi();
 }
 

@@ -6,6 +6,8 @@ function toPDFv4(){
   let props = propsNS.getProps();
   let destFolderId = propsNS.getDestinationFolder();
   let startRow = parseInt(props.startRow);
+  //If the student info was copied and pasted from the TCG tab this needs to be false.  IF it came from runggin "getDocList" then this needs to be true
+  let byDocList = false
   
   if(destFolderId == 'folderID'){
     errorhandler_("Please set the PDF folder Id.","PDF Folder ID ");
@@ -20,6 +22,8 @@ function toPDFv4(){
   let studentIDnum = colHeaders.indexOf("StudentNumber");
   //is there a col of student id's?  If not we need to get them
   if(studentIDnum==-1){
+    //the student data is from docIDlist need to set flag
+    byDocList=true
     //need to send theData to be processed for ID
     let newData = uts.cGetStudNumbers(ss.getRange(2,1,ss.getLastRow()-1,ss.getLastColumn()).getValues());
     let info = {
@@ -69,6 +73,7 @@ function toPDFv4(){
         PropertiesService.getScriptProperties().deleteProperty("startRow"); //get rid of the startRow property, not needed if all done
         getListOfDocURLs(destFolderId,ss); //add the info to the spreadsheet
         getParentEmail(ss); //get the parent emails
+        if(byDocList){fixHeaders()}
         SpreadsheetApp.getActiveSpreadsheet().toast("Got done in time!", "All done!", -1)
         break;
       case "false":
@@ -156,7 +161,10 @@ function getParentEmail(theSheet,studIDcol){
 }
 
 
-
+// const doEmials =()=>{
+//   let tab = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("SHSMidYear21-22")
+//   getParentEmail(tab)
+// }
 
 
 
